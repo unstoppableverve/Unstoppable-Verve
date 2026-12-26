@@ -7,7 +7,7 @@ window.UVC={
    "x": "https://x.com/Unstoppableverv",
    "tiktok": "https://www.tiktok.com/@unstoppableverve"
   },
-  "videocall": "https://calendar.app.google/RusgvLeTHxSZrMxS7",
+  "videocall": "https://calendar.app.google/dz3fXvfF8PXwY69e9",
   "priceFull": "",
   "priceFix": "",
   "formUrl": "",
@@ -40,12 +40,6 @@ window.UVC={
    "name": "Nadine Zaccheo",
    "service": "Book formatting · What's Next?",
    "photo": "",
-   "stars": 0
-  },
-  {
-   "text": "I like what you have created. Where will it be uploaded?",
-   "name": "Linda",
-   "service": "A+ content design",
    "stars": 0
   },
   {
@@ -2061,35 +2055,50 @@ window.UVC={
       "author": "Nadine Zaccheo",
       "cover": "assets/pub-love-letters.webp",
       "amazon": "https://a.co/d/08rd38IK",
-      "did": ""
+      "did": "",
+      "genre": "",
+      "services": "Book formatting",
+      "result": ""
      },
      {
       "title": "What's Next?",
       "author": "Nadine Zaccheo",
       "cover": "assets/pub-whats-next.webp",
       "amazon": "https://a.co/d/06MvzaRY",
-      "did": ""
+      "did": "",
+      "genre": "",
+      "services": "Book formatting",
+      "result": ""
      },
      {
       "title": "Renewed: Healing from Toxic Relationships",
       "author": "",
       "cover": "assets/pub-renewed.webp",
       "amazon": "https://a.co/d/0glnf8qZ",
-      "did": ""
+      "did": "",
+      "genre": "",
+      "services": "",
+      "result": ""
      },
      {
       "title": "Fascinated Prayer Companion Workbook",
       "author": "Jeff Mootz",
       "cover": "assets/pub-fascinated-prayer.webp",
       "amazon": "https://a.co/d/0gBIrOXV",
-      "did": ""
+      "did": "",
+      "genre": "",
+      "services": "Interior formatting",
+      "result": ""
      },
      {
       "title": "Envision Your Extraordinary Life Workbook",
       "author": "Linda M. Hogan",
       "cover": "assets/pub-envision.webp",
       "amazon": "https://a.co/d/0h3GRyIV",
-      "did": ""
+      "did": "",
+      "genre": "",
+      "services": "Book formatting",
+      "result": ""
      }
     ],
     "problemsTitle": "Problems we fix",
@@ -2205,65 +2214,62 @@ window.UVC={
  ],
  "faqs": [
   {
-   "q": "Do I have to buy everything?",
-   "a": "No. Choose the step you need, or let us carry your book from the first page to the first sale."
+   "q": "Do you use AI to write or edit books?",
+   "a": "Never. Every word we write, rewrite, or edit is 100% human-crafted by vetted specialists. We do not use ChatGPT or AI generators to draft manuscripts, and we run quality checks so your book reads naturally, passes publisher standards, and keeps your authentic voice."
   },
   {
-   "q": "What does the free audit include?",
-   "a": "The quick audit gives you your top three findings, with no obligation and no payment. If you want more, the full audit covers all five areas with named reviewers and a prioritised fix list, and we quote it first."
+   "q": "How much do your services cost?",
+   "a": "Because every book differs in length and complexity, we send a clear, fixed quote before any work begins—with zero surprise add-ons. As a general guide:",
+   "list": [
+    "Quick Audit: Free",
+    "Full 5-Area Book Audit: Starting around $99–$199",
+    "Amazon Listing Optimization: Starting around $150–$300",
+    "Cover Design or Interior Formatting: Starting around $200–$500",
+    "Editing & Ghostwriting: Custom quoted based on word count and research depth"
+   ]
   },
   {
-   "q": "How does payment work?",
-   "a": "A deposit is paid upfront to start the work, and the balance is paid after delivery. The quick audit needs no payment."
+   "q": "Do you help with uploading and publishing on Amazon KDP?",
+   "a": "Yes. If the technical side of self-publishing feels overwhelming, we guide you step-by-step through setting up your Amazon KDP account, choosing profitable categories and keywords, uploading print-ready and eBook files, and verifying your proof copy—all inside your own account so you stay in full control."
   },
   {
-   "q": "How soon will I hear back?",
-   "a": "We reply within 1 business day. Before any work begins, we confirm the plan, the price and the timeline with you."
+   "q": "Do I keep 100% of my book rights and royalties?",
+   "a": "Yes, always. You retain full copyright, creative ownership, and 100% of your royalties across Amazon KDP and every other platform. UnstoppableVerve operates strictly as a work-for-hire service—we never take a cut of your sales or claim co-author credit."
   },
   {
-   "q": "What if I need changes?",
-   "a": "The number of revision rounds is agreed before work starts, so you always know what is included. If we miss something we agreed to do, we fix it at no extra cost."
+   "q": "How does your two-step payment process work?",
+   "a": "You pay an upfront deposit to lock in your specialist and begin work, and you only pay the remaining balance once your deliverables are completed and ready for final handoff. For larger projects like ghostwriting, we break payments into clear chapter milestones so you never pay ahead of progress."
   },
   {
-   "q": "Are you connected to Amazon?",
-   "a": "No. UnstoppableVerve is an independent team and is not affiliated with, endorsed by or sponsored by Amazon, Kindle or KDP."
-  }
- ],
- "published": [
-  {
-   "title": "Love Letters to Yourself",
-   "author": "Nadine Zaccheo",
-   "cover": "assets/pub-love-letters.webp",
-   "amazon": "https://a.co/d/08rd38IK",
-   "did": ""
+   "q": "What happens in the Free Quick Audit vs. the Full Audit?",
+   "a": "Our Free Quick Audit gives you our top three actionable findings on your cover, sample pages, or Amazon listing within 1 business day—with zero obligation to hire us. If you want a deep dive, our Full Book Audit covers all five core areas (Cover, Formatting, Manuscript, Listing Copy, and Keywords/Categories) with named specialist feedback and a step-by-step fix roadmap."
   },
   {
-   "title": "What's Next?",
-   "author": "Nadine Zaccheo",
-   "cover": "assets/pub-whats-next.webp",
-   "amazon": "https://a.co/d/06MvzaRY",
-   "did": ""
+   "q": "Can I hire you for just one service instead of a full package?",
+   "a": "Absolutely. Many authors come to us only for a book cover refresh, interior formatting, or Amazon listing optimization. You can book a single standalone service or bundle multiple steps together—whatever fits where your book is today."
   },
   {
-   "title": "Renewed: Healing from Toxic Relationships",
-   "author": "",
-   "cover": "assets/pub-renewed.webp",
-   "amazon": "https://a.co/d/0glnf8qZ",
-   "did": ""
+   "q": "How do I know who will actually be working on my book?",
+   "a": "Unlike anonymous agencies that outsource your manuscript behind the scenes, you can view our specialists' profiles, verify their backgrounds online, and even hop on a face-to-face video call with the exact people assigned to your project before you pay a single cent."
   },
   {
-   "title": "Fascinated Prayer Companion Workbook",
-   "author": "Jeff Mootz",
-   "cover": "assets/pub-fascinated-prayer.webp",
-   "amazon": "https://a.co/d/0gBIrOXV",
-   "did": ""
+   "q": "What if I need revisions after you deliver my draft or design?",
+   "a": "Every service includes dedicated revision rounds so we can refine your manuscript, cover, or formatting until it matches your vision. You review and approve each stage before we consider the milestone complete."
   },
   {
-   "title": "Envision Your Extraordinary Life Workbook",
-   "author": "Linda M. Hogan",
-   "cover": "assets/pub-envision.webp",
-   "amazon": "https://a.co/d/0h3GRyIV",
-   "did": ""
+   "q": "Is my manuscript or book idea kept confidential?",
+   "a": "100%. Everything you share with us—from rough outlines to unpublished manuscripts—is treated as strictly confidential. We are happy to sign a Non-Disclosure Agreement (NDA) before you send over any files."
+  },
+  {
+   "q": "How long does a typical project take?",
+   "a": "Timelines depend on the scope of your book:",
+   "list": [
+    "Quick Audit: 1 business day",
+    "Amazon Listing Optimization or Cover Design: 5–10 business days",
+    "Editing & Interior Formatting: 1–3 weeks (based on word count)",
+    "Full Ghostwriting: 6–16 weeks with weekly milestone check-ins"
+   ],
+   "z": "We confirm your exact delivery schedule in writing before any work begins."
   }
  ],
  "blog": {
