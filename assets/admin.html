@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>UnstoppableVerve site editor</title>
+<style>
+/* Layout concept: a calm single-column editor, tabs on top, one card per item. Dark navy and gold to match the site. */
+:root{--bg:#03203d;--panel:#0b3157;--panel2:#0d3053;--line:rgba(255,255,255,.16);--ink:#f4f6ff;--mut:#cfdde9;--gold:#f2b84b;--blue:#639cc5;--red:#ff2400;--ok:#6fd49a;--field:#021830;color-scheme:dark;
+--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 80px}
+.wrap{max-width:900px;margin:0 auto}
+header.top{position:sticky;top:0;z-index:20;background:rgba(3,32,61,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 calc(50% - 50vw);padding:12px max(16px,calc(50vw - 450px)) 10px}
+h1{font-size:20px;margin:0;letter-spacing:.01em}
+.hrow{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:600 14px var(--sans);border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--gold)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pri{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.pri:hover{background:#fff;border-color:#fff}
+.sm{padding:5px 11px;font-size:13px}
+.danger.armed{background:var(--red);border-color:var(--red);color:#fff}
+#status{font-size:13px;color:var(--mut);margin:8px 0 0}
+#status.dirty{color:var(--gold)}
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+nav.tabs button{border-radius:10px;padding:8px 14px}
+nav.tabs button[aria-selected="true"]{background:var(--panel);border-color:var(--gold);color:var(--gold)}
+main{padding-top:22px;display:grid;gap:16px}
+.intro{color:var(--mut);margin:0;max-width:68ch}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px;min-width:0}
+.card>h3{margin:0;font-size:16px}
+.fld{display:grid;gap:5px;min-width:0}
+.fld>label,.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:600}
+.hint{font-size:12.5px;color:var(--mut);margin:0}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-width:0}
+textarea{min-height:84px;resize:vertical}
+input[readonly]{opacity:.6}
+.row{display:flex;gap:8px;align-items:center;min-width:0}
+.row>input,.row>textarea{flex:1}
+.pair{display:grid;gap:8px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+.item{display:grid;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(0,0,0,.18);min-width:0}
+.ihead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+.ihead b{font-size:14px}
+.ctl{display:flex;gap:6px;flex-wrap:wrap}
+details.svcd{border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+details.svcd>summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.svcd>summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+details.svcd[open]>summary::after{content:"–"}
+details.svcd>.body{padding:0 16px 16px;display:grid;gap:14px}
+.imgp{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.imgp img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--field)}
+.imgp .grow{flex:1;min-width:200px;display:grid;gap:8px}
+.warn{color:var(--gold);font-size:13px;margin:0}
+#pending{display:none}
+#pending.show{display:grid}
+#out{display:none;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:260px}
+#out.show{display:block}
+ol.how{margin:0;padding-left:20px;color:var(--mut);display:grid;gap:6px}
+a{color:var(--gold)}
+@media(max-width:560px){.row{flex-wrap:wrap}.acts button,.acts .btn{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="hrow">
+  <h1>Site editor</h1>
+  <div class="acts">
+   <a class="btn" href="index.html" target="_blank" rel="noopener">View site</a>
+   <button type="button" id="btnShow">Show content.js</button>
+   <button type="button" id="btnCopy">Copy content.js</button>
+   <button type="button" id="btnDl" class="pri">Download content.js</button>
+  </div>
+ </div>
+ <p id="status" role="status">Loading your content…</p>
+ <nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
+</div></header>
+
+<div class="wrap">
+ <main id="main"></main>
+
+ <section class="card" id="pending" style="margin-top:16px" aria-live="polite">
+  <h3>New images to upload</h3>
+  <p class="hint">Download each image and put it in your site's <b>assets</b> folder with the same name. The editor has already pointed the field at it.</p>
+  <div id="pendList" style="display:grid;gap:8px"></div>
+ </section>
+
+ <section class="card" style="margin-top:16px">
+  <h3>Preview of content.js</h3>
+  <p class="hint">This is exactly what gets saved. It appears here when you press "Show content.js".</p>
+  <textarea id="out" readonly aria-label="content.js"></textarea>
+ </section>
+
+ <section class="card" style="margin-top:16px">
+  <h3>How to publish your changes</h3>
+  <ol class="how">
+   <li>Edit anything in the tabs above.</li>
+   <li>Press <b>Download content.js</b> (or <b>Copy content.js</b> and paste it into the file).</li>
+   <li>Upload that file to your website host, replacing the old <b>content.js</b>. Upload any new images to the <b>assets</b> folder too.</li>
+   <li>Refresh your website. The changes are live.</li>
+  </ol>
+  <p class="hint">Your draft is also kept in this browser, so closing the tab does not lose it. Only you can publish, because nothing here reaches your live site until you upload the file.</p>
+ </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var C=null,loaded="",pend=[],tab="reviews",blobs={};
+var $=function(s,r){return (r||document).querySelector(s)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var LABELS={photo:"Photo of the author (optional, shown in a circle)",samples:"Examples",paras:"Passage text",book:"Book title",kind:"Kind of book",level:"Editing level",beforeLabel:"Label on the before text",text:"Review text",name:"Name",service:"Service they used",stars:"Stars",role:"Service / role",line:"Short description",links:"Verify links",p:"Platform",u:"Profile link",img:"Photo",id:"Page ID",who:"Expert for this service",title:"Title, first line",em:"Title, second line",form:"Name in the request form",lead:"Intro",expect:"What you can expect",steps:"How it works",get:"What you receive",need:"What we need from you",faq:"Questions authors ask",q:"Question",a:"Answer",email:"Email address",videocall:"Video call link",priceFull:"Full audit price",priceFix:"Fix package price",chats:"Chat proof screenshots",body:"Article text",summary:"Short summary (shown on the card)",date:"Date (YYYY-MM-DD)",author:"Author",cover:"Book cover",amazon:"Amazon link (starts with https://)",uploadUrl:"File upload form link (Google Form)",formUrl:"Form receiver link (from Google Apps Script)",did:"What we did (for example Cover + formatting)",genre:"Genre (for example Personal Growth & Memoir)",services:"Services provided (for example Line editing · Cover design · Interior formatting)",result:"Highlight or result (only what is true and the author is happy for us to say)",service:"Service name (must match the form choice)",intro:"Short message shown above the questions",fields:"Questions",label:"Label shown to the author",type:"Answer type: text, long, select or url",placeholder:"Example text inside the box",options:"Choices (for select questions)",req:"Required? Type yes, or leave empty",files:"File upload box",note:"Note shown under the file box"};
+var HINTS={paras:"Write the finished text. To mark a change, write [[before|after|type|why]] where it happens, for example [[came|come|Grammar|After have, use come.]]. Leave the before part empty to show an added word, or the after part empty to show a removed word. Text outside the brackets stays the same in every view.",uploadUrl:"Paste the Responder link of your Google Form (file upload). It starts with https://docs.google.com/forms/ or https://forms.gle/. While this is empty, authors attach files in their email app instead.",formUrl:"Paste the Web app URL from your Google Apps Script. It starts with https://script.google.com/. While this is empty, the form opens the author's email app instead.",body:"One box per paragraph. Start a box with ## for a heading, or with - for a bullet point.",amazon:"Paste the full Amazon link of the live book.",did:"Shown as a small badge on the book card.",stars:"Use 0 to hide the stars. Only add a rating the client gave you.",videocall:"Google Meet, Zoom or Calendly link. Leave empty to use the form.",priceFull:"For example From $29. Leave empty to show Quoted first.",priceFix:"For example From $49. Leave empty to show Quoted first.",email:"Requests from the form open in this address's email app.",id:"Used in the page address. Do not change.",form:"Must match a choice in the request form.",img:"Square or portrait photos work best.",p:"",u:""};
+var PLAT={ig:"Instagram",fb:"Facebook",th:"Threads",li:"LinkedIn",x:"X"};
+var LONG={text:1,lead:1,a:1,line:1,desc:1};
+var TABS=[["reviews","Reviews"],["team","Team"],["services","Services"],["faqs","FAQs"],["intake","Request form"],["blog","Blog"],["contact","Contact & prices"]];
+
+function dirty(){var cur=JSON.stringify(C);var d=cur!==loaded;var s=$("#status");s.className=d?"dirty":"";s.textContent=d?"You have unsaved changes. Download content.js and upload it to publish.":"No changes yet. Edit something below.";try{localStorage.setItem("uv-cms-draft",cur)}catch(e){}
+ var o=$("#out");if(o.classList.contains("show"))o.value=json()}
+
+function fld(label,input,hint){var w=el("div","fld");var l=el("label",null,label);if(input.id)l.setAttribute("for",input.id);w.appendChild(l);w.appendChild(input);if(hint)w.appendChild(el("p","hint",hint));return w}
+var uid=0;
+function textField(obj,key,label,opts){opts=opts||{};var long=LONG[key]||(typeof obj[key]==="string"&&obj[key].length>90);var i=long?document.createElement("textarea"):document.createElement("input");i.id="f"+(++uid);if(!long)i.type="text";i.value=obj[key]==null?"":obj[key];if(key==="id"&&obj[key])i.readOnly=true;
+ i.addEventListener("input",function(){obj[key]=i.value;dirty()});
+ 
+ var w=fld(label||LABELS[key]||key,i,HINTS[key]);
+ if(key==="email"){var wn=el("p","warn");w.appendChild(wn);var chk=function(){wn.textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value)&&i.value!=="your@email.com"?"":"Add your real email so form requests reach you."};i.addEventListener("input",chk);chk()}
+ 
+ return w}
+function numField(obj,key,label,min,max){var i=document.createElement("input");i.id="f"+(++uid);i.type="number";i.min=min;i.max=max;i.step=1;i.value=obj[key]==null?0:obj[key];i.addEventListener("input",function(){var v=parseInt(i.value,10);if(isNaN(v))v=0;v=Math.max(min,Math.min(max,v));obj[key]=v;dirty()});return fld(label||LABELS[key]||key,i,HINTS[key])}
+function selField(obj,key,label,opts,asNum){var s=document.createElement("select");s.id="f"+(++uid);opts.forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];s.appendChild(op)});s.value=String(obj[key]);s.addEventListener("change",function(){obj[key]=asNum?parseInt(s.value,10):s.value;dirty()});return fld(label||LABELS[key]||key,s,HINTS[key])}
+
+/* image picker: resizes to WebP in the browser */
+function imgField(obj,key,label){var w=el("div","fld");w.appendChild(el("span","lbl",label||LABELS[key]||"Image"));var box=el("div","imgp");var th=el("img");th.alt="";var g=el("div","grow");var inp=el("input");inp.type="text";inp.id="f"+(++uid);inp.value=obj[key]||"";inp.setAttribute("aria-label",(label||"Image")+" file path");var pick=el("input");pick.type="file";pick.accept="image/*";pick.id="f"+(++uid);pick.setAttribute("aria-label","Choose image file");
+ function show(){th.src=blobs[inp.value]||inp.value||"";th.style.visibility=th.src?"visible":"hidden"}
+ inp.addEventListener("input",function(){obj[key]=inp.value;show();dirty()});
+ pick.addEventListener("change",function(){var f=pick.files&&pick.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var M=1400,sc=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);cv.toBlob(function(b){if(!b)return;var nm="img-"+Math.random().toString(16).slice(2,12)+".webp",path="assets/"+nm;var url=URL.createObjectURL(b);blobs[path]=url;pend.push({name:nm,url:url,size:b.size});obj[key]=path;inp.value=path;show();renderPending();dirty()},"image/webp",.86)};im.src=r.result};r.readAsDataURL(f)});
+ g.appendChild(inp);g.appendChild(pick);box.appendChild(th);box.appendChild(g);w.appendChild(box);w.appendChild(el("p","hint",HINTS.img));show();return w}
+function renderPending(){var p=$("#pending"),l=$("#pendList");l.textContent="";p.classList.toggle("show",pend.length>0);pend.forEach(function(x){var r=el("div","row");r.appendChild(el("span",null,"assets/"+x.name+" ("+Math.round(x.size/1024)+" KB)"));var a=el("a","btn sm","Download");a.href=x.url;a.download=x.name;r.appendChild(a);l.appendChild(r)})}
+
+/* arrays */
+function blank(v){if(typeof v==="string")return "";if(typeof v==="number")return 0;if(Array.isArray(v))return [];if(v&&typeof v==="object"){var o={};Object.keys(v).forEach(function(k){o[k]=blank(v[k])});return o}return ""}
+function armBtn(txt,fn){var b=el("button","danger sm",txt);var armed=false,t;b.type="button";b.addEventListener("click",function(){if(!armed){armed=true;b.classList.add("armed");b.textContent="Click again to confirm";t=setTimeout(function(){armed=false;b.classList.remove("armed");b.textContent=txt},3000)}else{clearTimeout(t);fn()}});return b}
+function ctl(arr,i,rerender,canRemove){var c=el("div","ctl");var up=el("button","sm","Up"),dn=el("button","sm","Down");up.type=dn.type="button";up.disabled=i===0;dn.disabled=i===arr.length-1;up.addEventListener("click",function(){var t=arr[i];arr[i]=arr[i-1];arr[i-1]=t;dirty();rerender()});dn.addEventListener("click",function(){var t=arr[i];arr[i]=arr[i+1];arr[i+1]=t;dirty();rerender()});c.appendChild(up);c.appendChild(dn);if(canRemove)c.appendChild(armBtn("Remove",function(){arr.splice(i,1);dirty();rerender()}));return c}
+function arrayNode(obj,key,label,o){o=o||{};var arr=obj[key];var w=el("div","fld");w.appendChild(el("span","lbl",label||LABELS[key]||key));var list=el("div");list.style.display="grid";list.style.gap="10px";w.appendChild(list);
+ function draw(){list.textContent="";arr.forEach(function(it,i){var card;
+  if(typeof it==="string"){card=el("div","row");var holder={v:it};var sub={};Object.defineProperty(sub,"v",{get:function(){return arr[i]},set:function(x){arr[i]=x},enumerable:true});
+   if(o.image)card.appendChild(imgField(sub,"v","Screenshot "+(i+1)));else{var inp=el(o.long?"textarea":"input");if(!o.long)inp.type="text";inp.id="f"+(++uid);inp.value=it;inp.setAttribute("aria-label",(label||key)+" "+(i+1));inp.addEventListener("input",function(){arr[i]=inp.value;dirty()});card.appendChild(inp)}
+   if(o.canEdit!==false){var cc=ctl(arr,i,draw,true);card.appendChild(cc)}
+  }else if(Array.isArray(it)){card=el("div","pair");var a=el("input");a.type="text";a.id="f"+(++uid);a.value=it[0]||"";a.setAttribute("aria-label","Heading "+(i+1));a.addEventListener("input",function(){it[0]=a.value;dirty()});var b=document.createElement("textarea");b.id="f"+(++uid);b.value=it[1]||"";b.setAttribute("aria-label","Text "+(i+1));b.addEventListener("input",function(){it[1]=b.value;dirty()});card.appendChild(a);card.appendChild(b);card.appendChild(ctl(arr,i,draw,true))}
+  else if(it&&typeof it==="object"){card=el("div","item");var h=el("div","ihead");h.appendChild(el("b",null,(o.itemName||"Item")+" "+(i+1)+(it.name?": "+it.name:"")));if(o.canEdit!==false||o.reorder)h.appendChild(ctl(arr,i,draw,o.canEdit!==false));card.appendChild(h);objectFields(it,card,o.sub||{})}
+  list.appendChild(card)});
+  if(o.canEdit!==false){var add=el("button","sm","Add "+(o.addName||"item"));add.type="button";add.addEventListener("click",function(){var t=o.template?JSON.parse(JSON.stringify(o.template)):(arr.length?blank(arr[0]):"");arr.push(t);dirty();draw()});list.appendChild(add)}}
+ draw();return w}
+function objectFields(obj,parent,sub){Object.keys(obj).forEach(function(k){var v=obj[k];var s=sub&&sub[k]||{};
+ if(k==="img"||k==="cover"||k==="photo")parent.appendChild(imgField(obj,k));
+ else if(k==="title"&&"amazon" in obj)parent.appendChild(textField(obj,k,"Book title"));
+ else if(k==="title"&&"body" in obj&&"summary" in obj)parent.appendChild(textField(obj,k,"Article title"));
+ else if(k==="id"&&"body" in obj&&"summary" in obj)parent.appendChild(fld("Web address name",(function(){var i=document.createElement("input");i.type="text";i.id="f"+(++uid);i.value=obj.id||"";i.readOnly=!!obj.id;i.addEventListener("input",function(){obj.id=i.value.toLowerCase().replace(/[^a-z0-9-]+/g,"-");dirty()});return i})(),"Letters, numbers and dashes only, for example how-to-format-a-book. Set it once and do not change it after the article is live."))
+ else if(k==="service"&&"body" in obj&&"summary" in obj)parent.appendChild(selField(obj,k,"Related service (optional)",[["","None"]].concat((C.services||[]).map(function(v){return [v.id,(v.title+" "+v.em).replace(/&amp;/g,"and")]}))))
+ else if(k==="who")parent.appendChild(selField(obj,k,LABELS.who,(C.team||[]).map(function(m,i){return [String(i),(m.name||m.role)+" ("+m.role+")"]}),true));
+ else if(k==="p")parent.appendChild(selField(obj,k,LABELS.p,Object.keys(PLAT).map(function(x){return [x,PLAT[x]]})));
+ else if(k==="files"&&"fields" in obj&&!v){/* no file box for this service */}
+ else if(k==="stars")parent.appendChild(numField(obj,k,LABELS.stars,0,5));
+ else if(Array.isArray(v))parent.appendChild(arrayNode(obj,k,LABELS[k],s));
+ else if(v&&typeof v==="object"){var c=el("div","item");c.appendChild(el("b",null,LABELS[k]||k));objectFields(v,c,s);parent.appendChild(c)}
+ else if(typeof v==="number")parent.appendChild(numField(obj,k,LABELS[k],0,9999));
+ else parent.appendChild(textField(obj,k))})}
+
+/* tabs */
+function view(){var m=$("#main");m.textContent="";
+ if(tab==="reviews"){m.appendChild(el("p","intro","Add what clients really said, in their own words and with their permission. Each review appears on the Testimonials section of the home page, which turns by itself. A photo is optional: without one, the first letter of the name is shown."));
+  var c1=el("div","card");c1.appendChild(el("h3",null,"Testimonials"));c1.appendChild(arrayNode(C,"reviews"," ",{itemName:"Review",addName:"review",template:{text:"",name:"",service:"",photo:"",stars:0}}));m.appendChild(c1)} else if(tab==="team"){m.appendChild(el("p","intro","Edit each expert's name, role, short line, photo and verify links. To add or remove a team member, ask for a layout change, since the About grid and service pages are built around these six."));
+  var c=el("div","card");c.appendChild(arrayNode(C,"team"," ",{itemName:"Expert",canEdit:false,reorder:false,sub:{links:{addName:"link",itemName:"Link",template:{p:"fb",u:""}}}}));m.appendChild(c)}
+ else if(tab==="services"){m.appendChild(el("p","intro","Change the wording on each service page. The page ID and the request form name stay as they are so links keep working."));
+  C.services.forEach(function(sv,i){var d=el("details","svcd");d.appendChild(el("summary",null,(sv.title||"Service")+" "+(sv.em||"")));var b=el("div","body");objectFields(sv,b,{edits:{samples:{itemName:"Example",addName:"example",template:{id:"",book:"",kind:"",level:"",lead:"",paras:[""]},sub:{paras:{long:true,addName:"paragraph",template:""}}}}});d.appendChild(b);m.appendChild(d)})}
+ else if(tab==="faqs"){m.appendChild(el("p","intro","These appear in the Questions section on the home page and are shared with Google. Keep answers true to how you work."));var c=el("div","card");c.appendChild(arrayNode(C,"faqs"," ",{itemName:"Question",addName:"question",template:{q:"",a:""}}));m.appendChild(c)}
+ else if(tab==="intake"){if(!C.intake)C.intake=[];m.appendChild(el("p","intro","Choose what authors are asked for each service in the request form. The service name must match a choice in the form. The file box is optional: clear its text to remove it. The form opens the author's email app, so files are attached to that email by the author."));C.intake.forEach(function(sv){var d=el("details","svcd");d.appendChild(el("summary",null,sv.service||"Service"));var b=el("div","body");if(!sv.files)sv.files=null;var tmp={service:sv.service,intro:sv.intro,fields:sv.fields};objectFields(sv,b,{fields:{itemName:"Question",addName:"question",template:{label:"",type:"text",placeholder:"",options:[],req:""}}});d.appendChild(b);m.appendChild(d)})}
+ else if(tab==="blog"){if(!C.blog)C.blog={title:"The UnstoppableVerve blog",intro:"",posts:[]};m.appendChild(el("p","intro","Add and edit blog articles. New articles appear on the Blog page and the home page straight away. Only write what is true about how you work."));var cb=el("div","card");objectFields({title:C.blog.title,intro:C.blog.intro},cb,{});cb.textContent="";cb.appendChild(textField(C.blog,"title","Blog title"));cb.appendChild(textField(C.blog,"intro","Blog intro"));cb.appendChild(arrayNode(C.blog,"posts"," ",{itemName:"Article",addName:"article",template:{id:"",title:"",summary:"",date:new Date().toISOString().slice(0,10),author:"UnstoppableVerve Team",service:"",body:[""]},sub:{body:{long:true,addName:"paragraph, heading or bullet",template:""}}}));m.appendChild(cb)}
+ else if(tab==="published"){if(!C.published)C.published=[];m.appendChild(el("p","intro","Books published by your authors that you designed or formatted. Only add a book with the author's permission and a live Amazon link. The section on the home page stays hidden until you add one."));var cp=el("div","card");cp.appendChild(arrayNode(C,"published"," ",{itemName:"Book",addName:"book",template:{title:"",author:"",cover:"",amazon:"",genre:"",services:"",result:"",did:""}}));m.appendChild(cp)}
+ else{m.appendChild(el("p","intro","Where requests go, and the prices shown on the pricing cards."));var c=el("div","card");objectFields(C.contact,c,{});m.appendChild(c)}}
+function drawTabs(){var t=$("#tabs");t.textContent="";TABS.forEach(function(x){var b=el("button",null,x[1]);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",x[0]===tab?"true":"false");b.addEventListener("click",function(){tab=x[0];drawTabs();view();window.scrollTo(0,0)});t.appendChild(b)})}
+
+/* output */
+function json(){return "window.UVC="+JSON.stringify(C,null,1)+";\n"}
+function parseJS(t){t=t.trim().replace(/^window\.UVC\s*=\s*/,"").replace(/;\s*$/,"");return JSON.parse(t)}
+$("#btnShow").addEventListener("click",function(){var o=$("#out");o.classList.toggle("show");if(o.classList.contains("show")){o.value=json();o.scrollIntoView({block:"center"})}});
+$("#btnCopy").addEventListener("click",function(){var t=json(),b=this;function fb(){var o=$("#out");o.classList.add("show");o.value=t;o.focus();o.select();b.textContent="Select and copy below"}
+ try{navigator.clipboard.writeText(t).then(function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy content.js"},1800)},fb)}catch(e){fb()}});
+$("#btnDl").addEventListener("click",function(){var u=URL.createObjectURL(new Blob([json()],{type:"text/javascript"}));var a=document.createElement("a");a.href=u;a.download="content.js";document.body.appendChild(a);a.click();a.remove();$("#status").textContent="Downloaded content.js. Upload it to your host to publish. If nothing downloaded, use Copy content.js."});
+
+function start(data,note){C=data;loaded=JSON.stringify(C);var d=null;try{d=localStorage.getItem("uv-cms-draft")}catch(e){}
+ drawTabs();view();dirty();$("#status").textContent=note||$("#status").textContent;
+ if(d&&d!==loaded){var s=$("#status");var rb=el("button","sm","Restore unsaved draft");rb.type="button";rb.style.marginLeft="10px";rb.addEventListener("click",function(){try{C=JSON.parse(d);drawTabs();view();dirty()}catch(e){}rb.remove()});s.appendChild(rb)}}
+function manual(){var s=$("#status");s.textContent="Could not load content.js automatically. Choose the file from your computer: ";var f=el("input");f.type="file";f.accept=".js,.json,text/javascript,application/json";f.id="loadfile";f.style.width="auto";f.addEventListener("change",function(){var r=new FileReader();r.onload=function(){try{start(parseJS(r.result),"Loaded content.js.")}catch(e){s.textContent="That file could not be read."}};if(f.files[0])r.readAsText(f.files[0])});s.appendChild(f)}
+fetch("content.js?v="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){start(parseJS(t),"Loaded content.js from your site.")}).catch(manual);
+})();
+</script>
+</body>
+</html>
