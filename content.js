@@ -1,6 +1,6 @@
 window.UVC={
  "contact": {
-  "email": "unstoppableverve@gmail.com",
+  "email": "contact@unstoppableverve.com",
   "social": {
    "linkedin": "https://www.linkedin.com/in/unstoppable-verve-647665457/",
    "facebook": "https://www.facebook.com/profile.php?id=61597423934571",
